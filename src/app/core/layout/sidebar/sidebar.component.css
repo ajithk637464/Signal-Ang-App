@@ -1,0 +1,19 @@
+.sidebar {
+  width: 220px;
+  background: #0f172a;
+  color: white;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar a {
+  color: #cbd5f5;
+  text-decoration: none;
+  margin-bottom: 12px;
+}
+
+.sidebar a.active {
+  color: white;
+  font-weight: bold;
+}
