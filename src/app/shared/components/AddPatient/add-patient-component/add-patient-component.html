@@ -1,0 +1,149 @@
+<div>
+    <form [formGroup]="addPatientForm" (ngSubmit)="onSubmit()">
+        <div class="card p-3 mb-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <h4 class="m-0">Add Patient</h4>
+                <button class="btn btn-primary" type="submit">Save</button>
+            </div>
+        </div>
+        <div class="card p-3">
+            <div class="mb-3">
+                <h3>Patient Information</h3>
+                <div formGroupName="patientInformation" class="row g-3">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <label>First Name</label>
+                        <input class="form-control" formControlName="firstName" type="text" [ngClass]="{error: submitted && hasValid('firstName')}"
+                            placeholder="Enter First Name" />
+                        <div class="invalid" *ngIf="submitted && hasValid('firstNameRequired')">
+                            <sup>*</sup>{{ errorMessages['firstNameRequired'] }}
+                        </div>
+                    </div>  
+
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <label>Last Name</label>
+                        <input class="form-control" formControlName="lastName" type="text" [ngClass]="{error: submitted && hasValid('lastName')}"
+                            placeholder="Enter Last Name" />
+                        <div class="invalid" *ngIf="submitted && hasValid('lastNameRequired')">
+                            <sup>*</sup>{{ errorMessages['lastNameRequired'] }}
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+                            <mat-form-field class="example-full-width">
+  <mat-label>Choose a date</mat-label>
+  <input class="form-control" matInput  [matDatepicker]="picker" />
+  <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+  <mat-datepicker #picker></mat-datepicker>
+</mat-form-field>
+
+
+                        <div class="invalid" *ngIf="submitted && hasValid('dateOfBirthRequired')">
+                            <sup>*</sup>{{ errorMessages['dateOfBirthRequired'] }}
+                        </div>
+                        <!-- <label>Date Of Birth</label>
+                        <input class="form-control" formControlName="dateOfBirth" type="text" [ngClass]="{error: submitted && hasValid('dateOfBirth')}"
+                            placeholder="Enter Date of Birth" />
+                        <div class="invalid" *ngIf="submitted && hasValid('dateOfBirthRequired')">
+                            <sup>*</sup>{{ errorMessages['dateOfBirthRequired'] }}
+                        </div> -->
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <label>Gender</label>
+                        <input class="form-control" formControlName="gender" type="text" [ngClass]="{error: submitted && hasValid('gender')}"
+                            placeholder="Select the Gender" />
+                        <div class="invalid" *ngIf="submitted && hasValid('genderRequired')">
+                            <sup>*</sup>{{ errorMessages['genderRequired'] }}
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <label>Health Card Number</label>
+                        <input class="form-control" formControlName="healthCardNumber" type="text"
+                            placeholder="Enter Health Card Number" />
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <label>Health Card Version Code</label>
+                        <input class="form-control" formControlName="healthCardVersionCode" type="text"
+                            placeholder="Enter Health Card Version Code" />
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <label>Patient Chart Number</label>
+                        <input class="form-control" formControlName="patientChartNumber" type="text"
+                            placeholder="Enter Patient Chart Number" />
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <label>Select Language</label>
+                        <input class="form-control" formControlName="language" type="text"
+                            placeholder="Enter the Language" />
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <label>Select Main Prescriber</label>
+                        <input class="form-control" formControlName="mainPrescriber" type="text"
+                            placeholder="Enter Main Prescriber" />
+                    </div>
+                </div>
+            </div>
+            <div class="mb-3">
+                <h3>Patient Address</h3>
+                <div formGroupName="patientAddress" class="row g-3">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <label>Address Line 1</label>
+                        <input class="form-control" formControlName="addressLine1" type="text"
+                            placeholder="Enter Address Line 1" />
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <label>Address Line 2</label>
+                        <input class="form-control" formControlName="addressLine2" type="text"
+                            placeholder="Enter Address Line 2" />
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <label>Postal Code</label>
+                        <input class="form-control" formControlName="postalCode" type="text"
+                            placeholder="Enter Postal Code" />
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <label>City</label>
+                        <input class="form-control" formControlName="city" type="text" placeholder="Enter City Name" />
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <label>Select Province/State</label>
+                        <input class="form-control" formControlName="provinceOrState" type="text"
+                            placeholder="Enter Provinance Or State" />
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <label>Select Country</label>
+                        <input class="form-control" formControlName="country" type="text"
+                            placeholder="Enter a cCountry" />
+                    </div>
+                </div>
+            </div>
+            <div class="mb-3">
+                <h3>Patient Contact Information</h3>
+                <div formGroupName="patientContactInformation" class="row g-3">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <label>Work Phone</label>
+                        <input class="form-control" formControlName="workPhone" type="text"
+                            placeholder="Enter Work Phone" />
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <label>Cell Phone</label>
+                        <input class="form-control" formControlName="cellPhone" type="text"
+                            placeholder="Enter cell Phone" />
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <label>Home Phone</label>
+                        <input class="form-control" formControlName="homePhone" type="text"
+                            placeholder="Enter Home Phone" />
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <label>Email</label>
+                        <input class="form-control" formControlName="email" type="text" placeholder="Enter email" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
