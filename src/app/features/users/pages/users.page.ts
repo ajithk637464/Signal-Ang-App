@@ -1,24 +1,20 @@
-import { Component, OnInit } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { CommonModule } from '@angular/common';
-import { Observable } from 'rxjs';
-import * as UsersActions from '../store/users.actions';
-import { selectAllUsers } from '../store/users.selectors';
-import { User } from '../store/users.state';
+import { Component, OnInit, inject } from '@angular/core';
+import { UserStore } from '../store/user.store';
 
 @Component({
   selector: 'app-users-page',
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './users.page.html',
-  styleUrl: './users.page.css'
+  styleUrl: './users.page.css',
 })
 export class UsersPage implements OnInit {
-  users$!: Observable<User[]>;
+  private readonly store = inject(UserStore);
 
-  constructor(private store: Store) {}
+  readonly users = this.store.users;
+  readonly loading = this.store.loading;
+  readonly error = this.store.error;
 
   ngOnInit(): void {
-    this.users$ = this.store.select(selectAllUsers);
-    this.store.dispatch(UsersActions.loadUsers());
+    this.store.load();
   }
 }

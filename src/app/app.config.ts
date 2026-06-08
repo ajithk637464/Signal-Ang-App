@@ -1,21 +1,12 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, isDevMode } from '@angular/core';
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
-
+import { provideHttpClient } from '@angular/common/http';
 import { routes } from './app.routes';
-import { provideStore } from '@ngrx/store';
-import { provideEffects } from '@ngrx/effects';
-import { provideStoreDevtools } from '@ngrx/store-devtools';
-import { UserEffects } from './features/users/store/user.effects';
-import { usersReducer } from './features/users/store/users.reducer';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-      provideStore({
-      users: usersReducer
-    }),
-    provideEffects(UserEffects),
-    provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() })
-]
+    provideHttpClient(),
+  ],
 };

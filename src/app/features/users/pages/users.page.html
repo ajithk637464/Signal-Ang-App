@@ -11,12 +11,20 @@
   </thead>
 
   <tbody>
-    <tr *ngFor="let user of users$ | async">
-      <td>{{ user.id }}</td>
-      <td>{{ user.name }}</td>
-      <td>{{ user.email }}</td>
-      <td>{{ user.role }}</td>
-    </tr>
+    @if (loading()) {
+      <tr><td colspan="4">Loading…</td></tr>
+    } @else if (error()) {
+      <tr><td colspan="4">{{ error() }}</td></tr>
+    } @else {
+      @for (user of users(); track user.id) {
+        <tr>
+          <td>{{ user.id }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.role }}</td>
+        </tr>
+      }
+    }
   </tbody>
 </table>
 <button type="button"
