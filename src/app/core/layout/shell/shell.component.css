@@ -7,11 +7,12 @@
 .body-container {
   flex: 1;
   display: flex;
+  background: #edf2f9;
 }
 
 .content {
   flex: 1;
   padding: 16px;
-  background: #f5f6f8;
+  background: #edf2f9;
   overflow: auto;
 }
